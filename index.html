@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ItemBound Compendium — Guia de Skins para 1.20.1</title>
+<meta name="description" content="Catálogo completo de todas as skins do resource pack ItemBound (v1.9) para Minecraft 1.20.1: item base, nome necessário e encantamento de cada troca visual.">
+
+<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/dataTables.bootstrap5.min.css">
+<link rel="stylesheet" href="assets/css/responsive.bootstrap5.min.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- ================= LOADING SPLASH ================= -->
+<div id="appLoading" class="app-loading">
+  <img src="assets/images/logo-itembound.png" alt="ItemBound" class="loading-logo">
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- ================= TOPBAR ================= -->
+<header class="topbar">
+
+  <!-- Left: hamburger + logo -->
+  <div class="topbar-left">
+    <button class="btn-icon" id="sidebarToggleBtn" title="Mostrar/ocultar menu" aria-label="Alternar menu lateral">
+      <i data-lucide="menu" class="icon"></i>
+    </button>
+    <div class="logo-wrap">
+      <img src="assets/images/logo-itembound.png" alt="ItemBound">
+      <div class="brand-sub d-none d-md-block">Compendium &middot; MC 1.20.1</div>
+    </div>
+  </div>
+
+  <!-- Center: Global Search -->
+  <div class="global-search" id="globalSearchWrap">
+    <i data-lucide="search" class="icon search-icon"></i>
+    <input type="search" id="globalSearchInput"
+      data-i18n-placeholder="search_placeholder"
+      placeholder="Buscar em todos os grupos&hellip; (nome, item base, encantamento)"
+      autocomplete="off">
+    <kbd>/</kbd>
+    <button class="clear-btn" id="globalSearchClear" title="Limpar busca" aria-label="Limpar busca">
+      <i data-lucide="x" class="icon" style="width:.85em;height:.85em"></i>
+    </button>
+  </div>
+
+  <!-- Right: stats + language + theme -->
+  <div class="topbar-right">
+    <div class="topbar-stats">
+      <i data-lucide="gem" class="icon icon-gem"></i>
+      <b id="statTotalItems">0</b>&nbsp;<span data-i18n="skins_label">skins</span>
+      &middot;
+      <b id="statTotalGroups">0</b>&nbsp;<span data-i18n="groups_label">grupos</span>
+    </div>
+
+    <button class="btn-icon lang-toggle" id="langToggleBtn" title="Switch language / Trocar idioma" aria-label="Trocar idioma">
+      <span class="lang-flag" id="langFlag">🇧🇷</span>
+    </button>
+
+    <button class="btn-icon theme-toggle" id="themeToggleBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+      <i data-lucide="moon" class="icon moon-i"></i>
+      <i data-lucide="sun" class="icon sun-i"></i>
+    </button>
+  </div>
+</header>
+
+<div class="sidebar-scrim"></div>
+
+<!-- ================= SIDEBAR ================= -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-search">
+    <i data-lucide="filter" class="icon"></i>
+    <input type="text" id="sbFilterInput" data-i18n-placeholder="sidebar_filter" placeholder="Filtrar menu&hellip;" autocomplete="off">
+  </div>
+  <ul class="sb-nav" id="sbNav"><!-- gerado via JS (data.js) --></ul>
+  <div class="sidebar-footer-hint">
+    <i data-lucide="info" class="icon" style="width:1em;height:1em;vertical-align:-2px;"></i>
+    <span data-i18n="sidebar_hint">Clique num item para abrir o grupo. Use <b class="pixel-font" style="font-size:.6rem;">/</b> para focar a busca global.</span>
+  </div>
+</nav>
+
+<!-- ================= MAIN ================= -->
+<div class="main-shell">
+
+  <section class="hero">
+    <h1>
+      <img src="assets/images/logo-itembound.png" alt="" class="hero-logo">
+      <span data-i18n="hero_title">Compendium de Skins</span>
+    </h1>
+    <p data-i18n="hero_desc">
+      Guia de refer&ecirc;ncia completo do resource pack <strong>ItemBound v1.9</strong> (ajustado e validado para o
+      <strong>Minecraft 1.20.1</strong>). Para cada skin: o item vanilla que serve de base, o nome exato que voc&ecirc; precisa
+      dar ao item na bigorna para ativar a troca visual (via OptiFine CIT / Forge&nbsp;CIT) e, quando aplic&aacute;vel, o
+      encantamento necess&aacute;rio.
+    </p>
+    <div class="badges">
+      <span class="chip">
+        <i data-lucide="badge-check" class="icon" style="width:.9em;height:.9em"></i>
+        <span data-i18n="chip_validated">Pack corrigido para 1.20.1</span>
+      </span>
+      <span class="chip">
+        <i data-lucide="layers" class="icon" style="width:.9em;height:.9em"></i>
+        <b id="chipTotal">0</b>&nbsp;<span data-i18n="chip_skins_suffix">skins catalogadas</span>
+      </span>
+      <span class="chip">
+        <i data-lucide="layout-grid" class="icon" style="width:.9em;height:.9em"></i>
+        <b id="chipGroups">0</b>&nbsp;<span data-i18n="chip_groups_suffix">grupos</span>
+      </span>
+    </div>
+  </section>
+
+  <div class="global-filters">
+    <span class="gf-title">
+      <i data-lucide="list-filter" class="icon" style="width:1em;height:1em"></i>
+      <span data-i18n="global_filters">Filtros globais</span>
+    </span>
+
+    <div class="form-check gf-check">
+      <input class="form-check-input" type="checkbox" id="gfEnchOnly">
+      <label for="gfEnchOnly" data-i18n="gf_ench_only">Somente itens com encantamento</label>
+    </div>
+
+    <button class="gf-select" id="gfExpandAll" type="button">
+      <i data-lucide="chevron-down" class="icon" style="width:.85em;height:.85em"></i>
+      <span data-i18n="expand_all">Expandir tudo</span>
+    </button>
+    <button class="gf-select" id="gfCollapseAll" type="button">
+      <i data-lucide="chevron-right" class="icon" style="width:.85em;height:.85em"></i>
+      <span data-i18n="collapse_all">Recolher tudo</span>
+    </button>
+
+    <button class="btn-reset-filters" id="gfReset" type="button">
+      <i data-lucide="rotate-cw" class="icon" style="width:.85em;height:.85em"></i>
+      <span data-i18n="reset">Limpar filtros e busca</span>
+    </button>
+  </div>
+
+  <div class="alert d-none" id="globalNoResults">
+    <i data-lucide="search-x" class="icon" style="width:1em;height:1em"></i>
+    <span data-i18n="no_results">Nenhum grupo cont&eacute;m resultados para essa busca.</span>
+  </div>
+
+  <main class="content-groups" id="contentGroups">
+    <!-- grupos + tabelas gerados via JS a partir de data.js -->
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footer">ItemBound Compendium &middot; gerado a partir do resource pack ItemBound v1.9, ajustado para Minecraft 1.20.1.
+    N&atilde;o afiliado &agrave; Mojang/Microsoft. &Iacute;cones de item: texturas originais do jogo (fins de refer&ecirc;ncia).</span>
+  </footer>
+</div>
+
+<button class="back-to-top" id="backToTop" title="Voltar ao topo" aria-label="Voltar ao topo">
+  <i data-lucide="arrow-up" class="icon" style="width:1.1em;height:1.1em;"></i>
+</button>
+
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/dataTables.min.js"></script>
+<script src="assets/js/dataTables.bootstrap5.min.js"></script>
+<script src="assets/js/dataTables.responsive.min.js"></script>
+<script src="assets/js/responsive.bootstrap5.min.js"></script>
+<script src="assets/js/lucide.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/translations.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  // Lucide icons will be initialized in app.js after DOM is built
+  document.getElementById("chipTotal").textContent = (window.ITEMBOUND_DATA || {}).generatedTotal || 0;
+  document.getElementById("chipGroups").textContent = ((window.ITEMBOUND_DATA || {}).groups || []).length;
+</script>
+</body>
+</html>
